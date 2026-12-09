@@ -5,5 +5,13 @@ resource "aws_networkmanager_customer_gateway_association" "networkmanager_custo
   device_id            = each.value.device_id
   global_network_id    = each.value.global_network_id
   link_id              = each.value.link_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
